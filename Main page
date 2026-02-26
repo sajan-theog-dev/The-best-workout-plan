@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Workout Planner</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+
+.container {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 350px;
+    box-shadow: 0 0 15px rgba(0,0,0,0.2);
+}
+
+h2 {
+    text-align: center;
+}
+
+input, select, button {
+    width: 100%;
+    padding: 10px;
+    margin: 8px 0;
+    border-radius: 5px;
+    border: 1px solid #ccc;
+}
+
+button {
+    background: #28a745;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+
+button:hover {
+    background: #218838;
+}
+
+#result {
+    margin-top: 15px;
+    padding: 10px;
+    background: #eef;
+    border-radius: 5px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+<h2>Workout Plan Generator</h2>
+
+<input type="text" id="name" placeholder="Enter Name">
+
+<select id="gender">
+<option value="">Select Gender</option>
+<option>Male</option>
+<option>Female</option>
+<option>Other</option>
+</select>
+
+<input type="number" id="age" placeholder="Enter Age">
+
+<select id="goal">
+<option value="">Select Goal</option>
+<option>Weight Loss</option>
+<option>Muscle Gain</option>
+<option>Fitness</option>
+</select>
+
+<button onclick="generatePlan()">Generate Plan</button>
+
+<div id="result"></div>
+</div>
+
+<script>
+function generatePlan() {
+
+let name = document.getElementById("name").value;
+let gender = document.getElementById("gender").value;
+let age = document.getElementById("age").value;
+let goal = document.getElementById("goal").value;
+
+let workout = "";
+
+if(goal === "Weight Loss"){
+    workout = "30 min Cardio + Jump Rope + HIIT + Core Workout";
+}
+else if(goal === "Muscle Gain"){
+    workout = "Push-ups, Squats, Deadlifts, Bench Press, Protein Diet";
+}
+else if(goal === "Fitness"){
+    workout = "Yoga + Stretching + Light Cardio + Bodyweight Exercises";
+}
+else{
+    workout = "Please select a goal.";
+}
+
+document.getElementById("result").innerHTML =
+`<b>Name:</b> ${name}<br>
+<b>Gender:</b> ${gender}<br>
+<b>Age:</b> ${age}<br>
+<b>Goal:</b> ${goal}<br><br>
+<b>Recommended Workout:</b><br>${workout}`;
+}
+</script>
+
+</body>
+</html>
